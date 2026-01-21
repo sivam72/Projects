@@ -1,0 +1,459 @@
+
+:root{
+  --bg: #0b0f17;
+  --surface: rgba(255,255,255,0.06);
+  --surface2: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.10);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.68);
+
+  --brand:#00b3b3;
+  --brand2:#0aa6a6;
+  --danger:#ef4444;
+
+  --radius: 18px;
+  --shadow: 0 16px 35px rgba(0,0,0,0.35);
+  --max: 1240px;
+  --gap: 16px;
+
+  --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+  --focus: 0 0 0 3px rgba(124,92,255,0.35);
+}
+
+
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: var(--font);
+  color: var(--text);
+
+  /* Clean premium gradient (no patterns) */
+  background: linear-gradient(135deg,
+    #0b0f17 0%,
+    #111827 35%,
+    #0b2a2a 100%
+  );
+}
+
+.skip-link{position:absolute;left:-999px}
+.skip-link:focus{
+  left:16px;top:16px;padding:10px 12px;border-radius:14px;
+  background: var(--surface2);border:1px solid var(--border);box-shadow: var(--shadow);z-index:9999;
+}
+
+.app-header{
+  position: sticky; top:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,12,18,0.55);
+  backdrop-filter: blur(16px);
+}
+
+.app-title{margin:0;font-size:18px;font-weight:800}
+.app-subtitle{margin:2px 0 0 0;font-size:12px;color:var(--muted)}
+.header-actions{display:flex;gap:10px;align-items:center}
+
+.app-shell{
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 18px 16px 28px;
+  display:grid;
+  grid-template-columns: 280px 1fr;
+  gap: var(--gap);
+}
+@media(max-width: 1040px){
+  .app-shell{grid-template-columns: 1fr;}
+}
+
+.sidebar{display:flex;flex-direction:column;gap: var(--gap);}
+.main{min-width:0;}
+
+.panel{
+  background: linear-gradient(180deg, var(--surface2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;}
+.panel-title{margin:0;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;}
+
+.top-cards{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+@media(max-width: 1040px){
+  .top-cards{grid-template-columns:1fr;}
+}
+
+.stat{
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+.stat-label{margin:0;font-size:12px;color:var(--muted)}
+.stat-value{margin:10px 0 2px;font-size:28px;font-weight:850;letter-spacing:-0.02em}
+.stat-sub{margin:0;color:var(--muted);font-size:12px}
+
+.content-grid{
+  display:grid;
+  grid-template-columns: minmax(0,1fr) 380px;
+  gap: var(--gap);
+}
+@media(max-width: 1140px){
+  .content-grid{grid-template-columns:1fr;}
+}
+
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.field-label{font-size:12px;color:var(--muted);}
+.input{
+  width:100%;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+  outline:none;
+}
+.input:focus{box-shadow: var(--focus);border-color: rgba(124,92,255,0.45);}
+
+.grid-2{display:grid;grid-template-columns: 1fr 1fr;gap:10px;}
+@media(max-width:420px){.grid-2{grid-template-columns:1fr;}}
+
+.stack{display:flex;flex-direction:column;gap:10px;}
+.hint{margin:8px 0 0;color:var(--muted);font-size:12px;}
+
+.btn{
+  border:1px solid var(--border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 11px 12px;
+  border-radius: 14px;
+  cursor:pointer;
+  font-weight:800;
+}
+.btn:hover{transform: translateY(-1px);}
+.btn:focus{outline:none;box-shadow: var(--focus);}
+
+.btn-sm{padding: 8px 10px;border-radius: 12px;font-weight:800;}
+.btn-primary{background: linear-gradient(135deg, rgba(0,179,179,1), rgba(0,179,179,0.72));border-color: rgba(124,92,255,0.50);}
+.btn-secondary{background: linear-gradient(135deg, rgba(10,166,166,0.95), rgba(10,166,166,0.70));border-color: rgba(34,197,94,0.55);}
+.btn-danger{background: linear-gradient(135deg, rgba(239,68,68,0.95), rgba(239,68,68,0.70));border-color: rgba(239,68,68,0.55);}
+.btn-ghost{background: rgba(255,255,255,0.04);}
+
+.file-btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+.segmented{display:flex;border:1px solid var(--border);border-radius:14px;overflow:hidden;background: rgba(255,255,255,0.03);}
+.seg-btn{flex:1;padding:10px 12px;border:0;background:transparent;color:var(--text);font-weight:850;cursor:pointer;}
+.seg-btn.active{background: rgba(124,92,255,0.18);}
+
+.table-wrap{overflow:auto;border-radius:14px;border:1px solid var(--border);background: rgba(255,255,255,0.02);}
+.table{width:100%;border-collapse:collapse;min-width: 720px;}
+.table th,.table td{padding:12px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.table th{font-size:12px;color:var(--muted);text-align:left;background: rgba(255,255,255,0.03);position: sticky;top:0;}
+.th-amount{text-align:right}
+.table td.amount{text-align:right;font-variant-numeric: tabular-nums;}
+.table td.notes{color:var(--muted);}
+.th-actions{width:160px;}
+.row-actions{display:flex;gap:8px;justify-content:flex-end;}
+.icon-btn{border:1px solid var(--border);background: rgba(255,255,255,0.05);padding:8px 10px;border-radius:12px;font-weight:850;cursor:pointer;color:var(--text);}
+
+.empty{text-align:center;padding: 34px 10px;}
+
+.month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.month-title{margin:0;font-size:16px;font-weight:900}
+.calendar{border:1px solid var(--border);border-radius:14px;overflow:hidden;background: rgba(255,255,255,0.02);}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);background: rgba(255,255,255,0.03);border-bottom:1px solid var(--border);}
+.cal-weekdays div{padding:10px 8px;font-size:12px;color:var(--muted);text-align:center;font-weight:900;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-day{min-height:74px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:10px 8px;background: rgba(255,255,255,0.01);cursor:pointer;}
+.cal-day:nth-child(7n){border-right:0;}
+.cal-num{font-weight:900}
+.cal-pill{margin-top:6px;display:inline-block;padding:4px 8px;border-radius:999px;border:1px solid var(--border);background: rgba(34,197,94,0.12);font-size:12px;font-weight:900;}
+.cal-sum{margin-top:6px;font-size:12px;color:var(--muted);}
+
+.chart-wrap{display:flex;flex-direction:column;gap:12px;}
+#chartCanvas{width:100%;height:auto;border:1px solid var(--border);border-radius:14px;background: rgba(255,255,255,0.02);}
+.chart-legend{display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);}
+.legend-item{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--border);border-radius:14px;padding:10px;background: rgba(255,255,255,0.02);}
+
+.fab{
+  position: fixed; right: 16px; bottom: 16px;
+  width: 58px; height: 58px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(0,179,179,1), rgba(10,166,166,0.78));
+  color: white; font-size: 28px;
+  box-shadow: var(--shadow);
+  cursor:pointer;
+  display:none;
+}
+@media(max-width:1040px){
+  .fab{display:block;}
+  #quickAddBtn{display:none;}
+}
+
+.modal-overlay{position:fixed;inset:0;background: rgba(0,0,0,0.46);backdrop-filter: blur(4px);z-index:60;}
+.dialog{width:min(520px,calc(100vw - 24px));border:1px solid var(--border);border-radius:18px;background: rgba(14,16,22,0.92);color: var(--text);box-shadow: var(--shadow);padding:0;}
+
+.input{
+  min-width: 0;
+}
+.field{
+  min-width: 0;
+}
+
+/* FIX 2: Table should fit without ugly horizontal scroll bar
+   - allow notes to wrap
+   - reduce min-width
+*/
+.table{
+  min-width: 0;
+}
+.table-wrap{
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.table td, .table th{
+  white-space: nowrap;
+}
+.table td.notes, .table th:last-child{
+  white-space: normal;
+}
+.table td.notes{
+  max-width: 260px;
+  line-height: 1.25;
+}
+
+/* On smaller screens, let table breathe */
+@media(max-width: 1200px){
+  .table td.notes{ max-width: 180px; }
+}
+@media(max-width: 900px){
+  .table td.notes{ max-width: 140px; }
+}
+
+/* Make scrollbar minimal */
+.table-wrap::-webkit-scrollbar{height:10px}
+.table-wrap::-webkit-scrollbar-thumb{
+  background: rgba(255,255,255,0.18);
+  border-radius: 999px;
+}
+
+
+/* Improve action buttons alignment */
+.row-actions{align-items:center;}
+
+/* Light theme gradient */
+
+
+/* v6: remove background 'line' (horizontal overflow/edge artifacts) */
+html, body { overflow-x: hidden; }
+
+/* v7 Logo */
+.brand-logo{
+  width:44px;
+  height:44px;
+  border-radius:16px;
+  object-fit: cover;
+  box-shadow: 0 14px 26px rgba(0,0,0,0.25);
+}
+
+/* v9 fixes */
+.brand{align-items:center;}
+.brand-logo{display:block;}
+.app-title{line-height:1.05;}
+.app-subtitle{line-height:1.2;}
+
+/* Style native select dropdown (best effort) */
+select.input{
+  background-color: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+select.input option{
+  background-color: #0b0f17;
+  color: #ffffff;
+}
+
+/* v10 header alignment fix */
+.app-header{
+  min-height: 72px;
+  padding: 12px 18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.brand > div{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.brand-logo{
+  margin-top: 0;
+}
+.app-title{margin:0; padding:0;}
+.app-subtitle{margin:4px 0 0 0;}
+
+/* v13 Mobile responsiveness fixes */
+
+/* Make grid stack nicely on phones */
+@media (max-width: 760px){
+  .app-shell{
+    padding: 14px 12px 80px;
+    gap: 14px;
+  }
+  .top-cards{
+    grid-template-columns: 1fr;
+  }
+  .content-grid{
+    grid-template-columns: 1fr;
+  }
+  .sidebar{
+    order: 2;
+  }
+  .main{
+    order: 1;
+  }
+  .panel{
+    padding: 12px;
+  }
+  .table-wrap{
+    border-radius: 14px;
+  }
+  /* Remove forced horizontal table scrolling on mobile by stacking rows */
+  .table{
+    min-width: 0;
+  }
+}
+
+/* Mobile table becomes card list */
+@media (max-width: 640px){
+  .table thead{
+    display:none;
+  }
+  .table, .table tbody, .table tr, .table td{
+    display:block;
+    width:100%;
+  }
+  .table tr{
+    border-bottom: 1px solid var(--border);
+    padding: 10px 8px;
+  }
+  .table td{
+    border-bottom: none;
+    padding: 8px 6px;
+    white-space: normal;
+  }
+  .table td::before{
+    content: attr(data-label);
+    display:block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-weight: 800;
+  }
+  .row-actions{
+    justify-content: flex-start;
+  }
+  .th-actions{width:auto;}
+  .table td.amount{text-align:left;}
+}
+
+/* Chart area scale */
+@media (max-width: 640px){
+  #chartCanvas{
+    width:100%;
+  }
+}
+
+/* Make FAB not overlap chart too much */
+@media (max-width: 640px){
+  .fab{
+    bottom: 18px;
+    right: 14px;
+  }
+}
+
+/* v14 Smooth UX improvements */
+:root{
+  scroll-behavior: smooth;
+}
+
+.btn, .icon-btn, .seg-btn, .input, .panel{
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, background .12s ease, opacity .12s ease;
+}
+
+.btn:hover, .icon-btn:hover{
+  transform: translateY(-1px);
+}
+
+.btn:active, .icon-btn:active{
+  transform: translateY(0px) scale(0.99);
+}
+
+.panel{
+  backdrop-filter: blur(10px);
+}
+
+.table tr{
+  transition: background .12s ease;
+}
+.table tr:hover{
+  background: rgba(255,255,255,0.03);
+}
+
+/* Better focus visibility */
+:focus-visible{
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+/* Keep FAB away from content */
+@media (max-width: 640px){
+  .app-shell{ padding-bottom: 110px; }
+}
+
+/* Prevent header overlap in mobile */
+@media (max-width: 520px){
+  .app-header{
+    padding: 10px 12px;
+  }
+  .header-actions .btn{
+    padding: 10px 12px;
+  }
+  .app-title{ font-size: 16px; }
+  .app-subtitle{ font-size: 12px; }
+}
+
+/* Make chart legend scroll on tiny devices */
+@media (max-width: 420px){
+  .chart-legend{
+    max-height: 160px;
+    overflow: auto;
+    padding-right: 6px;
+  }
+}
+
+@media (max-width: 420px){
+  .cal-day{ min-height: 64px; padding: 8px 6px; }
+  .cal-sum{ font-size: 11px; }
+}
+
+@media (max-width: 520px){
+  .dialog{
+    width: calc(100vw - 20px);
+  }
+}

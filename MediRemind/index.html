@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediRemind-Medicine Reminder</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#070a12">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Skip link for keyboard users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header role="banner">
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand" aria-hidden="false">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1 id="siteTitle">MediRemind</h1>
+            <p id="siteDesc">Medicine Reminder 💊</p>
+          </div>
+        </div>
+
+        <nav class="tabs" role="navigation" aria-label="Main pages">
+          <div role="tablist" aria-label="Main tabs">
+            <button class="btn" role="tab" aria-selected="true" aria-controls="todayPage" data-page="todayPage">Today</button>
+            <button class="btn" role="tab" aria-selected="false" aria-controls="historyPage" data-page="historyPage">History</button>
+            <button class="btn" role="tab" aria-selected="false" aria-controls="settingsPage" data-page="settingsPage">Settings</button>
+          </div>
+        </nav>
+
+        <div class="tabs" aria-hidden="false">
+          <div class="pill" aria-live="polite" aria-atomic="true"><span class="dot" aria-hidden="true"></span><span id="statusText" role="status" aria-live="polite">Checking reminders...</span></div>
+          <button class="btn" id="btnNotify">Enable Notifications</button>
+          <button class="btn primary" id="btnTest">Test Reminder</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" role="main">
+    <div class="wrap">
+
+      <!-- TODAY PAGE -->
+      <section class="page active" id="todayPage" tabindex="-1">
+        <div class="grid">
+
+          <!-- Add / Edit Medicine -->
+          <section class="card" aria-labelledby="formTitle">
+            <div class="cardhead">
+              <div>
+                <h2 id="formTitle">➕ Add Medicine</h2>
+                <small id="formSub">Set medicine + time + tablets count</small>
+              </div>
+              <button class="btn" id="btnClearAll" title="Delete all medicines">Clear All</button>
+            </div>
+
+            <div class="cardbody">
+              <form id="medForm">
+                <input type="hidden" id="editId" value="" />
+
+                <label for="medName">Medicine Name</label>
+                <input id="medName" type="text" placeholder="Eg: Paracetamol" required aria-required="true" />
+
+                <div class="row">
+                  <div>
+                    <label for="medDose">Dosage</label>
+                    <input id="medDose" type="text" placeholder="Eg: 1-0-1" required aria-required="true" />
+                  </div>
+                  <div>
+                    <label for="medTime">Time</label>
+                    <input id="medTime" type="time" required aria-required="true" />
+                  </div>
+                </div>
+
+                <div class="minirow">
+                  <div>
+                    <label for="startDate">Start Date</label>
+                    <input id="startDate" type="date" required aria-required="true" />
+                  </div>
+                  <div>
+                    <label for="endDate">End Date</label>
+                    <input id="endDate" type="date" required aria-required="true" />
+                  </div>
+                  <div>
+                    <label for="medType">Type</label>
+                    <select id="medType" required aria-required="true">
+                      <option value="Tablet">Tablet</option>
+                      <option value="Syrup">Syrup</option>
+                      <option value="Capsule">Capsule</option>
+                      <option value="Injection">Injection</option>
+                      <option value="Drops">Drops</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div>
+                    <label for="medStock">Total Tablets (Stock)</label>
+                    <input id="medStock" type="number" min="0" placeholder="Eg: 10" required aria-required="true" />
+                  </div>
+                  <div>
+                    <label for="medLowStock">Low Stock Alert Below</label>
+                    <input id="medLowStock" type="number" min="0" placeholder="Eg: 3" required aria-required="true" />
+                  </div>
+                </div>
+
+                <div class="submitbar">
+                  <button class="btn primary" type="submit" id="saveBtn">Save Medicine</button>
+                  <button class="btn" type="button" id="btnCancelEdit" style="display:none;">Cancel Edit</button>
+                  <button class="btn" type="button" id="btnToday">Set Today Dates</button>
+                </div>
+
+                <div class="hint" aria-hidden="false">
+                  ✅ Refill alert triggers when stock is low.<br/>
+                  ✅ Mark “Taken” reduces stock automatically.
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <!-- Today Schedule -->
+          <section class="card" aria-labelledby="todayHeading">
+            <div class="cardhead">
+              <div>
+                <h2 id="todayHeading">📅 Today’s Schedule</h2>
+                <small id="todayLabel">Loading...</small>
+              </div>
+              <button class="btn" id="btnRefresh">Refresh</button>
+            </div>
+
+            <div class="cardbody">
+              <div class="list" id="todayList" aria-live="polite" aria-atomic="true"></div>
+
+              <div class="section-gap">
+                <div class="sectionhead">
+                  <div>
+                    <h2 class="subTitle">🕘 Upcoming (Next 24 Hours)</h2>
+                    <small>Sorted by time</small>
+                  </div>
+                </div>
+                <div class="list" id="upcomingList" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </section>
+
+      <!-- HISTORY PAGE -->
+      <section class="page" id="historyPage" tabindex="-1">
+        <section class="card" aria-labelledby="historyHeading">
+          <div class="cardhead">
+            <div>
+              <h2 id="historyHeading">📜 History</h2>
+              <small>Tracks Taken / Missed actions</small>
+            </div>
+            <div class="historyRow">
+              <button class="btn" id="btnClearHistory">Clear History</button>
+            </div>
+          </div>
+
+          <div class="cardbody">
+            <div class="list" id="historyList"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- SETTINGS PAGE -->
+      <section class="page" id="settingsPage" tabindex="-1">
+        <section class="card" aria-labelledby="settingsHeading">
+          <div class="cardhead">
+            <div>
+              <h2 id="settingsHeading">⚙ Settings</h2>
+              <small>Useful options (Refill Alerts + Notifications)</small>
+            </div>
+          </div>
+
+          <div class="cardbody">
+            <div class="empty settingsBox">
+              ✅ This project is fully offline with LocalStorage ✅<br/><br/>
+              ✅ Future upgrade ideas:
+              <ul>
+                <li>CareTaker mode</li>
+                <li>WhatsApp alerts (backend needed)</li>
+                <li>Firebase sync</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true" tabindex="-1">
+    <div class="toastDot" aria-hidden="true"></div>
+    <div>
+      <strong id="toastTitle">Reminder</strong>
+      <p id="toastMsg">Message</p>
+    </div>
+    <button class="tbtn" id="toastClose">Close</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

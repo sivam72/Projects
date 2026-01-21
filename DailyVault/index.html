@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" >
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>DailyVault</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#00b3b3" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="app-header" role="banner">
+    <div class="brand" aria-label="DailyVault">
+      <img src="assets/logo.png" class="brand-logo" alt="DailyVault logo" />
+      <div>
+        <h1 class="app-title">DailyVault</h1>
+        <p class="app-subtitle">Track Smarter. Spend Better.</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+<button id="quickAddBtn" class="btn btn-primary" type="button" aria-haspopup="dialog">
+        + Add Expense
+      </button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Filters and Categories">
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">View</h2>
+        </div>
+        <div class="segmented" role="tablist" aria-label="Toggle views">
+          <button class="seg-btn active" id="viewListBtn" role="tab" aria-selected="true" type="button">List</button>
+          <button class="seg-btn" id="viewMonthBtn" role="tab" aria-selected="false" type="button">Month</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Filters</h2>
+          <button id="clearFiltersBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Search notes</span>
+          <input id="searchInput" class="input" type="search" placeholder="coffee, Uber, rent..." />
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label">From</span>
+            <input id="fromDate" class="input" type="date" />
+          </label>
+          <label class="field">
+            <span class="field-label">To</span>
+            <input id="toDate" class="input" type="date" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Category</span>
+          <select id="categoryFilter" class="input">
+            <option value="all">All</option>
+          </select>
+        </label>
+
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label">Min</span>
+            <input id="minAmount" class="input" type="number" inputmode="decimal" placeholder="0" />
+          </label>
+          <label class="field">
+            <span class="field-label">Max</span>
+            <input id="maxAmount" class="input" type="number" inputmode="decimal" placeholder="1000" />
+          </label>
+        </div>
+
+        <button id="applyFiltersBtn" class="btn btn-secondary" type="button">Apply</button>
+        <p class="hint">Filters apply to list + charts.</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Sort</h2>
+        </div>
+
+        <div class="grid-2">
+          <label class="field">
+            <span class="field-label">Sort by</span>
+            <select id="sortBy" class="input">
+              <option value="date">Date</option>
+              <option value="amount">Amount</option>
+              <option value="category">Category</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Order</span>
+            <select id="sortOrder" class="input">
+              <option value="desc">Desc</option>
+              <option value="asc">Asc</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">Data</h2>
+        </div>
+
+        <div class="stack">
+          <button id="exportCsvBtn" class="btn btn-ghost" type="button">Export CSV</button>
+
+          <label class="btn btn-ghost file-btn" for="importCsvInput">
+            Import CSV
+            <input id="importCsvInput" type="file" accept=".csv" />
+          </label>
+
+          <button id="resetAllBtn" class="btn btn-danger" type="button">Reset Data</button>
+        </div>
+
+        <p class="hint" aria-live="polite">Saved locally in your browser.</p>
+      </section>
+    </aside>
+
+    <main id="main" class="main" role="main">
+      <section class="top-cards" aria-label="Summary">
+        <article class="stat">
+          <p class="stat-label">This month</p>
+          <p class="stat-value" id="monthTotal">₹0</p>
+          <p class="stat-sub" id="monthCount">0 expenses</p>
+        </article>
+
+        <article class="stat">
+          <p class="stat-label">Today</p>
+          <p class="stat-value" id="todayTotal">₹0</p>
+          <p class="stat-sub" id="todayCount">0 expenses</p>
+        </article>
+
+        <article class="stat">
+          <p class="stat-label">Top category</p>
+          <p class="stat-value" id="topCategory">—</p>
+          <p class="stat-sub" id="topCategoryValue">₹0</p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <section class="panel main-panel" aria-label="Expense list">
+          <div class="panel-head">
+            <h2 class="panel-title">Expenses</h2>
+            <button id="openAddBtn" class="btn btn-primary btn-sm" type="button" aria-haspopup="dialog">+ Add</button>
+          </div>
+
+          <div id="listView" class="view">
+            <div class="table-wrap" role="region" aria-label="Expense list">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Category</th>
+                    <th scope="col" class="th-amount">Amount</th>
+                    <th scope="col">Notes</th>
+                    <th scope="col" class="th-actions">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="expenseTbody"></tbody>
+              </table>
+            </div>
+
+            <div id="emptyState" class="empty" hidden>
+              <h3>No expenses found</h3>
+              <p>Add your first expense to see it here.</p>
+              <button class="btn btn-primary" id="emptyAddBtn" type="button">+ Add Expense</button>
+            </div>
+          </div>
+
+          <div id="monthView" class="view" hidden>
+            <div class="month-head">
+              <button id="prevMonthBtn" class="btn btn-ghost btn-sm" type="button">←</button>
+              <h3 id="monthTitle" class="month-title">Month</h3>
+              <button id="nextMonthBtn" class="btn btn-ghost btn-sm" type="button">→</button>
+            </div>
+
+            <div class="calendar">
+              <div class="cal-weekdays" aria-hidden="true">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+              </div>
+              <div id="calendarGrid" class="cal-grid"></div>
+            </div>
+
+            <p class="hint">Tap a day to jump to that date.</p>
+          </div>
+        </section>
+
+        <section class="panel chart-panel" aria-label="Charts">
+          <div class="panel-head">
+            <h2 class="panel-title">Spending</h2>
+            <button id="chartModeBtn" class="btn btn-ghost btn-sm" type="button" aria-pressed="false">Donut / Bar</button>
+          </div>
+
+          <div class="chart-wrap">
+            <canvas id="chartCanvas" width="520" height="360" aria-label="Chart"></canvas>
+            <div class="chart-legend" id="chartLegend" aria-live="polite"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <button id="fab" class="fab" type="button" aria-label="Add expense" aria-haspopup="dialog">+</button>
+
+  <div id="modalOverlay" class="modal-overlay" hidden></div>
+
+  <dialog id="expenseDialog" class="dialog" aria-labelledby="dialogTitle">
+    <form id="expenseForm" class="dialog-form" method="dialog">
+      <div class="dialog-head">
+        <h2 id="dialogTitle">Add Expense</h2>
+        <button class="icon-btn" id="closeDialogBtn" type="button" aria-label="Close dialog">✕</button>
+      </div>
+
+      <input type="hidden" id="editId" />
+
+      <div class="dialog-body">
+        <label class="field">
+          <span class="field-label">Date</span>
+          <input id="expDate" class="input" type="date" required />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Category</span>
+          <select id="expCategory" class="input" required></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Amount</span>
+          <input id="expAmount" class="input" type="number" step="0.01" min="0" required placeholder="120.50" />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Notes</span>
+          <textarea id="expNotes" class="input" rows="3" placeholder="Optional"></textarea>
+        </label>
+
+        <p class="hint" id="formHelp" aria-live="polite"></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button id="cancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="saveBtn" class="btn btn-primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="app.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch(console.error);
+    });
+  }
+</script>
+</body>
+</html>
